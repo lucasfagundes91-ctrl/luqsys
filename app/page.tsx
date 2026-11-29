@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { MontadorCombo } from "./_components/MontadorCombo";
 import { ContactInfo } from "./_components/ContactInfo";
+import { Parallax, Revelar } from "./_components/Movimento";
+import { JanelaNavegador, Celular } from "./_components/Molduras";
 
 type Produto = {
   slug: string;
@@ -364,24 +366,71 @@ const provas = [
   {
     icone: "🛒",
     titulo: "Varejo",
+    tela: "/prints/pdvpro-2.jpg",
+    sistema: "PDV Pro",
     texto: "Lojas físicas vendendo, emitindo NFC-e e passando cartão no caixa todo dia.",
   },
   {
     icone: "🏠",
     titulo: "Imobiliária",
+    tela: "/prints/aluguelpro-3.jpg",
+    sistema: "AluguelPro",
     texto: "38 imóveis e 31 contratos ativos — cobrança, repasse e recibo saindo sozinhos.",
   },
   {
     icone: "🌾",
     titulo: "Fazenda e silo",
+    tela: "/prints/silopro-0.jpg",
+    sistema: "SiloPro",
     texto: "Notas, livro caixa, folha e cada caminhão de grão pesado em tempo real.",
   },
   {
     icone: "☀️",
     titulo: "Energia solar",
+    tela: "/prints/solarpro-1.jpg",
+    sistema: "SolarPro",
     texto: "A fatura da distribuidora vira cobrança com a economia de cada cliente.",
   },
 ];
+
+// Quem usa de verdade, todo dia. Só empresa que já aparece no site ou que é
+// da própria família — cliente externo só entra com autorização.
+const quemUsa = [
+  { nome: "Luqui Brinquedos", sistema: "PDV Pro" },
+  { nome: "Casa dos Plásticos", sistema: "PDV Pro" },
+  { nome: "Luvan Negócios Imobiliários", sistema: "AluguelPro" },
+  { nome: "Fazenda da família", sistema: "FarmPro + SiloPro" },
+  { nome: "Usinas solares da família", sistema: "SolarPro" },
+];
+
+// Vitrine "por dentro": telas das demos (dados fictícios), as mesmas que já
+// estão nas páginas de cada sistema.
+const vitrine = [
+  { slug: "farmpro", nome: "FarmPro", tela: "/prints/farmpro-1.jpg", legenda: "Relatório por talhão e safra" },
+  { slug: "obraspro", nome: "ObrasPro", tela: "/telas/obraspro.jpg", legenda: "Obra com gasto por etapa" },
+  { slug: "horapro", nome: "HoraPro", tela: "/telas/horapro.jpg", legenda: "Painel do dia do ponto" },
+  { slug: "comandapro", nome: "ComandaPro", tela: "/prints/comandapro-0.jpg", legenda: "Salão com as comandas abertas" },
+  { slug: "frotapro", nome: "FrotaPro", tela: "/telas/frotapro.jpg", legenda: "Painel da frota" },
+  { slug: "rotinapro", nome: "RotinaPro", tela: "/telas/rotinapro.jpg", legenda: "Ranking das unidades e conformidade" },
+  { slug: "agendapro", nome: "AgendaPro", tela: "/prints/agendapro-0.jpg", legenda: "Painel da agenda" },
+  { slug: "viagempro", nome: "ViagemPro", tela: "/prints/viagempro-0.jpg", legenda: "Suas viagens, com o roteiro pronto" },
+];
+
+// Miniatura do card na grade: tela da demo (public/telas/mini, gerada das
+// prints de cada sistema) e ícone do app (public/apps). Quem não tem cai no
+// emoji.
+const COM_TELA = new Set([
+  "agendapro", "aluguelpro", "bankpro", "botapro", "carregapro", "comandapro",
+  "comparabot", "contabilidadepro", "farmpro", "frotapro", "horapro",
+  "obraspro", "pdvpro", "rotinapro", "shoppro", "silopro", "solarpro",
+  "sorripro", "viagempro", "vigiapro",
+]);
+const COM_ICONE = new Set([
+  "adspro", "agendapro", "aluguelpro", "bankpro", "bapflow", "botapro",
+  "carregapro", "comandapro", "contabilidadepro", "farmpro", "frotapro",
+  "horapro", "obraspro", "pdvpro", "rotinapro", "silopro", "solarpro",
+  "sorripro", "viagempro", "vigiapro", "virada",
+]);
 
 const passos = [
   {
@@ -482,7 +531,7 @@ const perguntas = [
 export default function Home() {
   const nSistemas = trilhas.flatMap((t) => t.produtos).length;
   return (
-    <main className="radial-bg">
+    <main className="radial-bg overflow-x-clip">
       {/* flex-wrap + justify-center: em 390px os dois grupos nao cabem lado a
           lado. Sem isso o "LUQSYS" ficava por cima de "Sistemas" e o "Contato"
           passava da borda, criando rolagem lateral na home inteira. */}
@@ -514,44 +563,118 @@ export default function Home() {
         </div>
       </nav>
 
-      <section
-        id="sob-medida"
-        className="mx-auto max-w-4xl px-6 pb-20 pt-14 text-center sm:pt-20"
-      >
-        <span className="inline-block rounded-full border border-gold-dim/60 bg-gold-dark/30 px-3 py-1 text-xs font-bold tracking-wider text-gold">
-          ✦ SISTEMAS SOB MEDIDA
-        </span>
-        <h1 className="mt-6 text-4xl font-black leading-tight tracking-tight sm:text-6xl">
-          O sistema da sua empresa,{" "}
-          <span className="gold-gradient-text">do jeito que ela trabalha</span>
-        </h1>
-        <p className="mx-auto mt-6 max-w-2xl text-lg text-neutral-300 sm:text-xl">
-          A gente cria o sistema pra você — do zero ou partindo de um dos{" "}
-          {nSistemas} que já rodam todo dia em loja, fazenda, imobiliária e
-          obra. Preço fechado antes de começar e entrega por etapas.
-        </p>
+      <section id="sob-medida" className="relative">
+        <div className="grade-luz pointer-events-none absolute inset-0 -z-0" aria-hidden />
+        <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-6 pb-14 pt-6 sm:pt-14 lg:grid-cols-[0.95fr_1.1fr] lg:gap-8 lg:pb-24 lg:pt-16">
+          <div className="text-center lg:text-left">
+            <span className="inline-block rounded-full border border-gold-dim/60 bg-gold-dark/30 px-3 py-1 text-xs font-bold tracking-wider text-gold">
+              ✦ SISTEMAS SOB MEDIDA
+            </span>
+            <h1 className="mt-6 text-4xl font-black leading-[1.05] tracking-tight sm:text-6xl">
+              O sistema da sua empresa,{" "}
+              <span className="gold-gradient-text">do jeito que ela trabalha</span>
+            </h1>
+            <p className="mx-auto mt-5 max-w-2xl text-base text-neutral-300 sm:mt-6 sm:text-xl lg:mx-0">
+              A gente cria o sistema pra você — do zero ou partindo de um dos{" "}
+              {nSistemas} que já rodam todo dia em loja, fazenda, imobiliária e
+              obra. Preço fechado antes de começar e entrega por etapas.
+            </p>
 
-        <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <a
-            href={whatsSobMedida}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="rounded-full bg-gold px-7 py-3.5 text-sm font-semibold text-bg transition hover:bg-gold-bright"
-          >
-            Contar o que eu preciso
-          </a>
-          <a
-            href="#quanto-custa"
-            className="rounded-full border border-gold-dim px-7 py-3.5 text-sm font-semibold text-gold transition hover:border-gold"
-          >
-            Ver quanto custa
-          </a>
+            <div className="mt-8 flex flex-wrap justify-center gap-3 lg:justify-start">
+              <a
+                href={whatsSobMedida}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-full bg-gold px-7 py-3.5 text-sm font-semibold text-bg shadow-gold transition hover:-translate-y-0.5 hover:bg-gold-bright"
+              >
+                Contar o que eu preciso
+              </a>
+              <a
+                href="#quanto-custa"
+                className="rounded-full border border-gold-dim px-7 py-3.5 text-sm font-semibold text-gold transition hover:border-gold"
+              >
+                Ver quanto custa
+              </a>
+            </div>
+
+            <p className="mt-6 text-xs text-neutral-500">
+              ✦ Conversa e orçamento <span className="text-gold">sem custo</span> ·
+              resposta em até 24h
+            </p>
+          </div>
+
+          {/* Telas reais das demos em camadas: cada uma anda numa velocidade
+              ao rolar. Proporção fixa (aspect) pra montagem não depender da
+              largura — em 390px é a mesma cena, só menor. */}
+          <div className="relative mx-auto aspect-[10/9] w-full max-w-[560px] lg:-mr-8 lg:w-[calc(100%+2rem)] lg:max-w-none">
+            <div
+              className="pointer-events-none absolute inset-[8%] rounded-full bg-gold/20 blur-[80px]"
+              aria-hidden
+            />
+            <div className="absolute right-0 top-0 w-[80%]">
+              <Parallax velocidade={0.06}>
+                <JanelaNavegador
+                  src="/prints/aluguelpro-2.jpg"
+                  alt="AluguelPro: painel do mês com previsto, recebido, atrasos e ocupação"
+                  endereco="aluguelpro.luqsys.com.br"
+                  className="opacity-80"
+                  prioridade
+                />
+              </Parallax>
+            </div>
+            <div className="absolute left-0 top-[27%] w-[84%]">
+              <Parallax velocidade={-0.03}>
+                <JanelaNavegador
+                  src="/prints/pdvpro-0.jpg"
+                  alt="PDV Pro: painel da loja com venda do dia, contas e estoque baixo"
+                  endereco="pdvpro.luqsys.com.br"
+                  prioridade
+                />
+              </Parallax>
+            </div>
+            <div className="absolute bottom-0 right-[3%] w-[29%]">
+              <Parallax velocidade={0.12}>
+                <div className="flutuar">
+                  <Celular
+                    src="/telas/bankpro-celular.jpg"
+                    alt="BankPro no celular: saldo, entradas e saídas"
+                  />
+                </div>
+              </Parallax>
+            </div>
+            <span className="absolute left-[2%] top-[19%] rounded-full border border-white/10 bg-black/70 px-3 py-1 text-[10px] font-semibold text-neutral-200 backdrop-blur sm:text-xs">
+              <span className="text-gold">●</span> PDV Pro
+            </span>
+            <span className="absolute right-[2%] top-[-4%] rounded-full border border-white/10 bg-black/70 px-3 py-1 text-[10px] font-semibold text-neutral-200 backdrop-blur sm:text-xs">
+              <span className="text-gold">●</span> AluguelPro
+            </span>
+            <span className="absolute bottom-[3%] left-[30%] rounded-full border border-white/10 bg-black/70 px-3 py-1 text-[10px] font-semibold text-neutral-200 backdrop-blur sm:text-xs">
+              <span className="text-gold">●</span> BankPro no celular
+            </span>
+          </div>
         </div>
-
-        <p className="mt-6 text-xs text-neutral-500">
-          ✦ Conversa e orçamento <span className="text-gold">sem custo</span> ·
-          resposta em até 24h
+        <p className="relative mx-auto -mt-6 max-w-6xl px-6 pb-4 text-center text-[11px] text-neutral-600 lg:text-right">
+          Telas reais das demonstrações, com dados fictícios.
         </p>
+      </section>
+
+      <section className="border-y border-neutral-900 bg-bg-soft/80">
+        <div className="mx-auto flex max-w-6xl flex-col items-center gap-4 px-6 py-7 lg:flex-row lg:gap-8">
+          <p className="shrink-0 text-[11px] font-bold tracking-[0.25em] text-gold-dim">
+            QUEM JÁ USA TODO DIA
+          </p>
+          <ul className="flex flex-wrap justify-center gap-2 lg:justify-start">
+            {quemUsa.map((c) => (
+              <li
+                key={c.nome}
+                className="rounded-full border border-neutral-800 bg-bg-card px-4 py-2 text-sm"
+              >
+                <span className="font-semibold text-neutral-100">{c.nome}</span>
+                <span className="ml-2 text-xs text-gold-dim">{c.sistema}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
 
       <section className="mx-auto max-w-6xl border-t border-neutral-900 px-6 py-16">
@@ -559,19 +682,36 @@ export default function Home() {
           NÃO É PROMESSA — JÁ ESTÁ RODANDO
         </p>
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {provas.map((c) => (
-            <div
-              key={c.titulo}
-              className="rounded-2xl border border-neutral-900 bg-bg-card p-5"
-            >
-              <div className="flex items-center gap-2">
-                <span className="text-xl">{c.icone}</span>
-                <h3 className="font-bold text-gold">{c.titulo}</h3>
+          {provas.map((c, i) => (
+            <Revelar key={c.titulo} atraso={i * 90}>
+              <div className="group h-full overflow-hidden rounded-2xl border border-neutral-900 bg-bg-card transition hover:-translate-y-1 hover:border-gold-dim">
+                <div className="relative aspect-[16/8] overflow-hidden border-b border-neutral-900 bg-neutral-950 sm:aspect-[16/10]">
+                  {/* recorte ampliado do canto da tela: inteira, nesse
+                      tamanho, vira um borrão */}
+                  <img
+                    src={c.tela}
+                    alt={`Tela do ${c.sistema} (demonstração)`}
+                    loading="lazy"
+                    decoding="async"
+                    width={1200}
+                    height={750}
+                    className="absolute left-0 top-0 h-auto w-[165%] max-w-none origin-top-left transition duration-700 group-hover:scale-[1.05]"
+                  />
+                  <span className="absolute bottom-2 left-2 rounded-full bg-black/75 px-2.5 py-0.5 text-[10px] font-semibold text-gold backdrop-blur">
+                    {c.sistema}
+                  </span>
+                </div>
+                <div className="p-5">
+                  <div className="flex items-center gap-2">
+                    <span className="text-xl">{c.icone}</span>
+                    <h3 className="font-bold text-gold">{c.titulo}</h3>
+                  </div>
+                  <p className="mt-3 text-sm leading-relaxed text-neutral-300">
+                    {c.texto}
+                  </p>
+                </div>
               </div>
-              <p className="mt-3 text-sm leading-relaxed text-neutral-300">
-                {c.texto}
-              </p>
-            </div>
+            </Revelar>
           ))}
         </div>
       </section>
@@ -588,11 +728,9 @@ export default function Home() {
           empresa funciona — o resto é com a gente.
         </p>
         <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {passos.map((s) => (
-            <div
-              key={s.n}
-              className="rounded-2xl border border-neutral-900 bg-bg-card p-6"
-            >
+          {passos.map((s, i) => (
+            <Revelar key={s.n} atraso={i * 90}>
+            <div className="h-full rounded-2xl border border-neutral-900 bg-bg-card p-6 transition hover:border-gold-dim">
               <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gold text-sm font-black text-bg">
                 {s.n}
               </span>
@@ -601,8 +739,43 @@ export default function Home() {
                 {s.texto}
               </p>
             </div>
+            </Revelar>
           ))}
         </div>
+      </section>
+
+      <section id="por-dentro" className="border-t border-neutral-900 py-20">
+        <div className="mx-auto max-w-6xl px-6">
+          <p className="text-center text-xs font-bold tracking-[0.25em] text-gold-dim">
+            POR DENTRO DOS SISTEMAS
+          </p>
+          <h2 className="mt-3 text-center text-3xl font-bold sm:text-4xl">
+            Tela de verdade, <span className="gold-gradient-text">não maquete</span>
+          </h2>
+          <p className="mt-3 text-center text-neutral-400">
+            Arraste pro lado. Toque numa tela pra ver o sistema.
+          </p>
+        </div>
+        {/* Faixa com rolagem horizontal própria (snap). A página continua sem
+            rolagem lateral: quem rola é só esta lista. */}
+        <ul className="mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto vitrine-trilho pb-6 [scrollbar-width:thin]">
+          {vitrine.map((v) => (
+            <li key={v.slug} className="w-[82%] shrink-0 snap-start sm:w-[420px]">
+              <Link href={`/p/${v.slug}`} className="group block">
+                <JanelaNavegador
+                  src={v.tela}
+                  alt={`${v.nome}: ${v.legenda} (demonstração)`}
+                  endereco={`${v.slug}.luqsys.com.br`}
+                  className="transition duration-300 group-hover:-translate-y-1 group-hover:border-gold-dim"
+                />
+                <p className="mt-3 text-sm">
+                  <span className="font-bold text-gold">{v.nome}</span>
+                  <span className="text-neutral-400"> · {v.legenda}</span>
+                </p>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section
@@ -717,35 +890,90 @@ export default function Home() {
         <div className="mt-12 space-y-10">
           {trilhas.map((trilha) => (
             <div key={trilha.id}>
-              <h3 className="mb-4 text-sm font-bold uppercase tracking-wider text-neutral-500">
-                {trilha.emoji} {trilha.titulo}
-              </h3>
+              <div className="mb-5 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <h3 className="text-sm font-bold uppercase tracking-wider text-neutral-300">
+                  {trilha.emoji} {trilha.titulo}
+                </h3>
+                <span className="text-xs text-neutral-500">{trilha.subtitulo}</span>
+              </div>
               <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {trilha.produtos.map((p) => {
                   const href = siteDoSistema(p);
                   const fora = href.startsWith("http");
+                  const preco = p.gratis
+                    ? "grátis"
+                    : `${p.aPartirDe ? "desde " : ""}${p.preco}${
+                        p.preco.includes("/") ? "" : "/mês"
+                      }`;
                   const inner = (
                     <>
-                      <span className="text-xl">{p.icone}</span>
-                      <span className="min-w-0 flex-1">
-                        <span className="flex items-baseline justify-between gap-2">
-                          <span className="font-bold text-gold">{p.nome}</span>
-                          <span className="shrink-0 text-xs text-neutral-500">
-                            {p.gratis
-                              ? "grátis"
-                              : `${p.aPartirDe ? "desde " : ""}${p.preco}${
-                                  p.preco.includes("/") ? "" : "/mês"
-                                }`}
+                      {/* miniatura: no celular fica à esquerda (card baixo),
+                          do sm pra cima vira faixa no topo */}
+                      <span className="relative block h-[84px] w-[104px] shrink-0 overflow-hidden rounded-lg bg-neutral-950 sm:aspect-[16/8] sm:h-auto sm:w-full sm:rounded-none sm:rounded-t-xl">
+                        {COM_TELA.has(p.slug) ? (
+                          <img
+                            src={`/telas/mini/${p.slug}.jpg`}
+                            alt=""
+                            loading="lazy"
+                            decoding="async"
+                            width={480}
+                            height={300}
+                            className="absolute left-0 top-0 h-auto w-[150%] max-w-none origin-top-left opacity-85 transition duration-700 group-hover:scale-[1.06] group-hover:opacity-100"
+                          />
+                        ) : (
+                          <span className="acc-radial flex h-full w-full items-center justify-center bg-gradient-to-br from-neutral-900 to-black text-4xl transition duration-500 group-hover:scale-[1.06]">
+                            {p.icone}
                           </span>
-                        </span>
-                        <span className="mt-1 block text-xs leading-relaxed text-neutral-400 line-clamp-2">
-                          {p.tagline}
+                        )}
+                        <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+                        {/* no celular o ícone do app vai no canto da miniatura */}
+                        {COM_ICONE.has(p.slug) && COM_TELA.has(p.slug) && (
+                          <img
+                            src={`/apps/${p.slug}-icon.png`}
+                            alt=""
+                            loading="lazy"
+                            width={28}
+                            height={28}
+                            className="absolute bottom-1.5 left-1.5 h-7 w-7 rounded-lg border border-white/10 shadow sm:hidden"
+                          />
+                        )}
+                        {p.badge && (
+                          <span className="absolute right-2 top-2 hidden rounded-full bg-black/75 px-2 py-0.5 text-[10px] font-semibold text-neutral-200 backdrop-blur sm:block">
+                            {p.badge}
+                          </span>
+                        )}
+                      </span>
+                      <span className="flex min-w-0 flex-1 items-start gap-3 sm:p-4 sm:pt-0">
+                        {COM_ICONE.has(p.slug) ? (
+                          <img
+                            src={`/apps/${p.slug}-icon.png`}
+                            alt=""
+                            loading="lazy"
+                            width={44}
+                            height={44}
+                            className="relative z-10 hidden h-11 w-11 shrink-0 rounded-xl border border-white/10 shadow-lg sm:-mt-6 sm:block"
+                          />
+                        ) : (
+                          <span className="relative z-10 hidden h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-neutral-900 text-xl shadow-lg sm:-mt-6 sm:flex">
+                            {p.icone}
+                          </span>
+                        )}
+                        <span className="min-w-0 flex-1">
+                          <span className="flex items-baseline justify-between gap-2">
+                            <span className="font-bold text-gold">{p.nome}</span>
+                            <span className="shrink-0 text-xs text-neutral-500">{preco}</span>
+                          </span>
+                          <span className="mt-1 block text-xs leading-relaxed text-neutral-400 line-clamp-2">
+                            {p.tagline}
+                          </span>
+                          <span className="mt-2 hidden text-xs font-semibold text-neutral-500 transition group-hover:text-gold sm:block">
+                            Ver o sistema →
+                          </span>
                         </span>
                       </span>
                     </>
                   );
-                  const cls =
-                    "flex items-start gap-3 rounded-xl border border-neutral-900 bg-bg-card p-4 transition hover:border-gold-dim";
+                  const cls = `tema-produto tema-${p.slug} group flex items-center gap-3 overflow-hidden rounded-xl border border-neutral-900 bg-bg-card p-3 transition duration-300 hover:-translate-y-1 hover:border-[color:var(--acc-fraco)] hover:shadow-[0_18px_50px_-20px_var(--acc)] sm:flex-col sm:items-stretch sm:gap-0 sm:p-0`;
                   return fora ? (
                     <a
                       key={p.slug}
