@@ -399,8 +399,8 @@ const quemUsa = [
   { nome: "Luqui Brinquedos", sistema: "PDV Pro" },
   { nome: "Casa dos Plásticos", sistema: "PDV Pro" },
   { nome: "Luvan Negócios Imobiliários", sistema: "AluguelPro" },
-  { nome: "Fazenda da família", sistema: "FarmPro + SiloPro" },
-  { nome: "Usinas solares da família", sistema: "SolarPro" },
+  { nome: "Fazenda Fagundes", sistema: "FarmPro + SiloPro" },
+  { nome: "Usinas Fagundes", sistema: "SolarPro" },
 ];
 
 // Vitrine "por dentro": telas das demos (dados fictícios), as mesmas que já
@@ -524,7 +524,7 @@ const perguntas = [
   },
   {
     p: "Vocês usam o que fazem?",
-    r: "Sim. As nossas lojas, a imobiliária, a fazenda e as usinas solares da família rodam nos sistemas Luqsys. Quem fez usa todo dia.",
+    r: "Sim. As nossas lojas, a imobiliária, a Fazenda Fagundes e as Usinas Fagundes rodam nos sistemas Luqsys. Quem fez usa todo dia.",
   },
 ];
 
