@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ProductLayout } from "../_components/ProductLayout";
+import { ExtrasLuqsys } from "../_components/ExtrasLuqsys";
 
 export const metadata: Metadata = {
   title: "ComandaPro — Sistema para restaurantes e bares",
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
 export default function ComandaProPage() {
   return (
     <ProductLayout
+      extras={<ExtrasLuqsys sistema="comandapro" base={150} />}
       tema="comandapro"
       icone="🍽️"
       nome="ComandaPro"

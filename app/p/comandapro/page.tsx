@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { LandingLayout } from "../../_components/LandingLayout";
+import { ExtrasLuqsys } from "../../_components/ExtrasLuqsys";
 
 export const metadata: Metadata = {
   title: "ComandaPro — do pedido na mesa ao cupom fiscal",
@@ -37,6 +38,7 @@ const DEMO_URL = "https://demo.comandapro.luqsys.com.br/";
 export default function ComandaProLanding() {
   return (
     <LandingLayout
+      extras={<ExtrasLuqsys sistema="comandapro" base={150} />}
       slug="comandapro"
       nome="ComandaPro"
       icone="🍽️"

@@ -67,6 +67,8 @@ export type ProductPageProps = {
   naoServe?: string[];
   faq?: Pergunta[];
   planos: Plano[];
+  /** Seção extra logo depois dos planos (ex.: <ExtrasLuqsys/>). */
+  extras?: ReactNode;
   ctaFinalTitulo?: string;
   ctaFinalTexto?: string;
   appUrl?: string;
@@ -107,6 +109,7 @@ export function ProductLayout({
   naoServe,
   faq,
   planos,
+  extras,
   ctaFinalTitulo,
   ctaFinalTexto,
   appUrl,
@@ -464,6 +467,8 @@ export function ProductLayout({
           ))}
         </div>
       </section>
+
+      {extras}
 
       {praQuem && praQuem.length > 0 && (
         <section className="mx-auto max-w-5xl px-6 py-12">

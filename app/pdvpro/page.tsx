@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ProductLayout } from "../_components/ProductLayout";
+import { ExtrasLuqsys } from "../_components/ExtrasLuqsys";
 
 export const metadata: Metadata = {
   title: "PDV Pro — o sistema inteiro da sua loja",
@@ -36,6 +37,7 @@ const DEMO_URL = "https://demo.pdvpro.luqsys.com.br/";
 export default function PDVProPage() {
   return (
     <ProductLayout
+      extras={<ExtrasLuqsys sistema="pdvpro" base={249} />}
       tema="pdvpro"
       icone="🛒"
       nome="PDV Pro"

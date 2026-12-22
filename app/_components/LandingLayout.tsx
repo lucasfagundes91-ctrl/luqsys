@@ -62,6 +62,8 @@ export type LandingProps = {
   naoServe?: string[];
   planos: LandingPlano[];
   notaPlanos?: string;
+  /** Seção extra logo depois dos planos (ex.: <ExtrasLuqsys/>). */
+  extras?: ReactNode;
   faq: LandingFaq[];
   fechamento: { titulo: string; texto: string };
   whatsapp: string;
@@ -377,6 +379,8 @@ export function LandingLayout(p: LandingProps) {
           <p className="mt-6 text-center text-sm text-neutral-500">{p.notaPlanos}</p>
         )}
       </section>
+
+      {p.extras}
 
       {/* ── dúvidas ───────────────────────────────────────────────── */}
       <section id="duvidas" className="mx-auto max-w-3xl px-6 py-12">
