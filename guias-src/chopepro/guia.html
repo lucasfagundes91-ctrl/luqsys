@@ -1,0 +1,183 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Guia ChopePro</title>
+<style>
+@page { size:A4; margin:16mm 15mm 16mm 15mm }
+* { box-sizing:border-box }
+body { font-family:'DejaVu Sans',Arial,sans-serif; color:#1f2937; font-size:10.5pt; line-height:1.5; margin:0 }
+.capa { height:262mm; background:#2b1806; color:#fff; border-radius:6mm; padding:22mm 18mm; display:flex; flex-direction:column; justify-content:space-between; page-break-after:always }
+.marca { display:flex; align-items:center; gap:7mm }
+.marca img { width:34mm; border-radius:7mm }
+.marca .nome { font-size:34pt; font-weight:800; letter-spacing:-.5pt }
+.marca .nome b { color:#f59e0b }
+.capa h1 { font-size:30pt; line-height:1.15; margin:0 0 6mm; color:#fcd34d }
+.capa p { font-size:13pt; color:#e7d8c4; margin:0 }
+.capa .rod { font-size:10pt; color:#bfa98c }
+h2 { color:#b45309; font-size:16pt; margin:0 0 3mm; border-bottom:2px solid #f59e0b; padding-bottom:2mm }
+h3 { font-size:11.5pt; margin:5mm 0 1.5mm }
+.sec { page-break-before:always }
+.n { display:inline-block; width:7mm; height:7mm; border-radius:50%; background:#b45309; color:#fff; text-align:center; font-weight:700; line-height:7mm; margin-right:2mm; font-size:10pt }
+.passo { margin:0 0 2.4mm; padding:2.2mm 4mm; border:1px solid #e5e7eb; border-radius:3mm; page-break-inside:avoid }
+.passo b.t { font-size:11pt }
+.passo p { margin:1mm 0 0 9mm; color:#4b5563 }
+img.tela { width:86%; display:block; margin:2mm auto 1mm; border:1px solid #e5e7eb; border-radius:2mm }
+img.tela.media { width:66% }
+img.tela.peq { width:52% }
+.leg { font-size:8.5pt; color:#6b7280; text-align:center; margin-bottom:4mm }
+.box { background:#fffbeb; border-left:4px solid #b45309; padding:3mm 4mm; border-radius:2mm; margin:3mm 0; page-break-inside:avoid }
+.duas { display:flex; gap:6mm; align-items:flex-start }
+.duas > div { flex:1 }
+.cel { width:58mm; border:1px solid #e5e7eb; border-radius:4mm }
+table { width:100%; border-collapse:collapse; margin:2mm 0 }
+td { border-bottom:1px solid #eee; padding:2mm 2mm; vertical-align:top }
+td:first-child { width:38mm; font-weight:700 }
+.faq { page-break-inside:avoid; margin-bottom:3.5mm }
+.faq > b:first-child { display:block }
+ul,ol { margin:1mm 0 2mm; padding-left:6mm }
+.junto { page-break-inside:avoid }
+</style></head><body>
+
+<div class="capa">
+  <div class="marca"><img src="logo.png"><div class="nome">Chope<b>Pro</b></div></div>
+  <div><h1>Guia de primeiros passos</h1>
+  <p>Do cadastro ao primeiro barril entregue: a ordem de configurar, o pedido do vendedor na rua, a entrega, a cobrança e as dúvidas mais comuns.</p></div>
+  <div class="rod">chopepro.luqsys.com.br · Suporte no WhatsApp (45) 99107-7788<br>Desenvolvido por Lucas Fagundes · Luqsys</div>
+</div>
+
+<h2>1. Como acessar</h2>
+<div class="duas"><div>
+<div class="passo"><span class="n">1</span><b class="t">Crie a conta</b><p>Em <b>chopepro.luqsys.com.br/cadastro</b>: seu nome, nome da distribuidora ou cervejaria, WhatsApp, cidade, e-mail e senha. São <b>3 dias grátis, sem cartão</b>. Quem cria a conta entra como Administrador (o dono).</p></div>
+<div class="passo"><span class="n">2</span><b class="t">Entre com usuário ou e-mail e a senha</b><p>No navegador do celular ou do computador: <b>chopepro.luqsys.com.br</b>. O dono entra com o e-mail do cadastro; vendedores e entregador, com o login que o dono criou pra eles.</p></div>
+<div class="passo"><span class="n">3</span><b class="t">Esqueceu ou quer trocar a senha?</b><p>O dono coloca uma senha nova em <b>Vendedores</b>, no campo "Nova senha" da pessoa, e salva. Se o próprio dono esqueceu, chame o suporte no WhatsApp.</p></div>
+<div class="passo"><span class="n">4</span><b class="t">Instale no celular</b><p>No navegador do celular, abra o menu e toque em <b>Adicionar à tela de início</b>. O ChopePro fica com ícone, igual um aplicativo.</p></div>
+</div><div style="flex:0 0 58mm"><img class="tela" style="width:100%" src="d_login.jpg"><div class="leg">Tela de entrada</div></div></div>
+<div class="box">👀 <b>Quer ver antes?</b> A demonstração em <b>chopepro.luqsys.com.br/demo</b> abre uma distribuidora de exemplo, com pedidos, clientes e chopeiras. Dá pra ver na visão do dono, do vendedor (<b>/demo?como=vendedor</b>) e do entregador (<b>/demo?como=entregador</b>). Não mexe na sua conta.</div>
+
+<div class="sec"><h2>2. Primeiros passos: deixar a distribuidora pronta</h2>
+<p>Ao entrar pela primeira vez, a tela <b>Bem-vindo</b> mostra esta lista e marca ✅ o que já foi feito. Faça nesta ordem uma vez só.</p>
+<div class="passo"><span class="n">1</span><b class="t">Produtos e preços</b><p>Cada chope com o tamanho do barril (30 L, 50 L), o <b>preço de consumidor</b> (festa, pessoa física) e o <b>preço de empresa</b> (bar, restaurante, revenda), o custo e o estoque mínimo. Copo, gelo e outros itens entram como tipo "Outro".</p></div>
+<div class="passo"><span class="n">2</span><b class="t">Estoque de barris cheios</b><p>Em <b>Estoque → Lançar no estoque</b>: escolha o produto, tipo <b>Entrada (envase / compra)</b> e a quantidade. Pra acertar com a contagem física, use o tipo <b>Contagem</b>.</p></div>
+<div class="passo"><span class="n">3</span><b class="t">Vendedores e entregador</b><p>Em <b>Vendedores</b>, um login pra cada pessoa, com o perfil, a comissão em % e a meta do mês em R$.</p></div>
+<div class="passo"><span class="n">4</span><b class="t">Clientes</b><p>Bar e restaurante ficam na tabela <b>empresa</b>; festa e pessoa física, na tabela <b>consumidor</b>. Dá pra pôr limite a prazo, o vendedor responsável e de quantos em quantos dias lembrar de oferecer.</p></div>
+<div class="passo"><span class="n">5</span><b class="t">Chave Pix</b><p>Em <b>Ajustes</b>: chave Pix, nome do titular e cidade. Com isso cada pedido sai com o QR e o Pix copia e cola no valor certo.</p></div>
+<div class="passo"><span class="n">6</span><b class="t">Chopeiras e cilindros</b><p>Em <b>Chopeiras</b>, cadastre cada equipamento com o código de patrimônio (ex.: CH-01). Ele começa no Depósito.</p></div>
+</div>
+
+<div class="sec"><h2>3. Início: o painel do dono</h2>
+<p>A tela <b>Início</b> mostra o mês num relance: vendido, a receber, vencido e pedidos em aberto. Logo abaixo:</p>
+<ul>
+<li><b>Meta do mês</b> de cada vendedor, com barra de progresso.</li>
+<li><b>🚰 Chopeiras pra recolher</b>: aluguel de festa com data de devolução chegando ou atrasada.</li>
+<li><b>📞 Hora de oferecer</b>: clientes que costumam comprar e estão sem pedido há mais tempo que o normal, com botão de WhatsApp e de novo pedido.</li>
+<li><b>Entregas pendentes</b> e o <b>estoque de barris</b> (cheios, reservados e livres).</li>
+</ul>
+<img class="tela" src="d_inicio.jpg"><div class="leg">Início do dono (empresa de demonstração)</div>
+<div class="box">🧑‍💼 O <b>vendedor</b> vê o mesmo Início, mas só com os números, a meta, os clientes e os pedidos dele.</div>
+</div>
+
+<div class="sec"><h2>4. Pedido: o vendedor na rua</h2>
+<div class="duas"><div>
+<ol>
+<li>Menu → <b>Novo pedido</b> (ou o botão <b>➕ Pedido</b> no Início).</li>
+<li>Escolha o cliente (ou <b>+ Cliente novo</b>). Os preços trocam sozinhos pra tabela do cliente: empresa ou consumidor.</li>
+<li>Toque em <b>+</b> e <b>−</b> pra quantidade de cada item. Embaixo do nome aparece quantos barris estão <b>livres</b>.</li>
+<li>Desconto e frete em reais, se tiver.</li>
+<li>Data da entrega, período, forma de pagamento (no fiado, o vencimento) e observação (ex.: levar chopeira).</li>
+<li><b>Salvar pedido</b>. Na tela do pedido, <b>Mandar no WhatsApp</b> envia o pedido pronto pro cliente, com o Pix.</li>
+</ol>
+<div class="box">🔒 O vendedor pode baixar o preço até <b>15%</b> abaixo da tabela do cliente. Abaixo disso, só o dono.</div>
+</div><div style="flex:0 0 52mm"><img class="cel" style="width:52mm" src="mv_novo.jpg"><div class="leg">Novo pedido no celular do vendedor</div></div></div>
+<div class="box">🛢️ <b>Pedido em aberto reserva o barril.</b> No estoque aparece como "reservado", e ninguém vende o mesmo barril duas vezes.</div>
+</div>
+
+<div class="sec"><h2>5. Do pedido à entrega</h2>
+<p>O pedido anda assim: <b>Novo → Separado → Saiu p/ entrega → Entregue</b>. Cada etapa é um botão na tela do pedido.</p>
+<div class="duas"><div>
+<img class="tela" style="width:100%" src="d_pedido.jpg"><div class="leg">Pedido: itens, Pix com QR, WhatsApp, imprimir e confirmar entrega</div>
+</div><div style="flex:0 0 62mm">
+<h3>✅ Confirmar entrega</h3>
+<p>Informe os <b>barris vazios recolhidos</b>, quanto <b>recebeu agora</b> e a forma. Ao tocar em <b>Entregue</b>:</p>
+<ul>
+<li>o estoque dá baixa nos barris cheios;</li>
+<li>os barris do cliente somam o que foi deixado e descontam os vazios;</li>
+<li>o que não foi pago vai pro <b>A receber</b>.</li>
+</ul>
+<h3>🖨️ Imprimir</h3>
+<p>Sai o pedido em papel, pra separar e acompanhar a entrega.</p>
+<h3>✏️ Editar e cancelar</h3>
+<p>Antes de entregar, o pedido ainda pode ser editado ou cancelado; cancelar libera o barril reservado.</p>
+</div></div>
+</div>
+
+<div class="sec"><h2>6. Rota de entrega e venda balcão</h2>
+<div class="duas"><div>
+<h3>🗺️ Rota de entrega</h3>
+<p>Menu → <b>Rota de entrega</b>: as entregas de hoje e as atrasadas, na ordem. O botão <b>Abrir a rota inteira no Google Maps</b> sai da sua localização e passa pelas paradas (até 10 por vez).</p>
+<p>Em cada parada: <b>Mapa</b>, <b>Ligar</b>, WhatsApp do cliente e <b>Entregar</b>.</p>
+<p>O <b>entregador</b> tem login próprio: vê todas as entregas, mas não vê produtos, vendedores nem ajustes.</p>
+<h3>🛒 Venda balcão</h3>
+<p>Menu → <b>Venda balcão</b>: pra quem retira no depósito. A venda já sai <b>paga e entregue</b> na hora. O cliente é opcional; sem cliente, cai em "Consumidor final".</p>
+</div><div style="flex:0 0 58mm"><img class="cel" style="width:58mm" src="me_rota.jpg"><div class="leg">Rota no celular do entregador</div></div></div>
+</div>
+
+<div class="sec"><h2>7. Clientes, barris e chopeiras</h2>
+<div class="duas"><div>
+<h3>🏪 Ficha do cliente</h3>
+<ul>
+<li>Endereço, WhatsApp, vendedor e tabela de preço.</li>
+<li><b>Barris nossos com ele</b>: soma sozinha a cada entrega. Se a contagem real for outra, digite e toque em <b>Acertar</b>.</li>
+<li><b>Limite a prazo</b> e o que está em aberto.</li>
+<li><b>📍 Visitas</b>: o vendedor registra a visita com o resultado e a localização (funciona mesmo sem GPS).</li>
+<li><b>Chopeiras e equipamentos</b> que estão com ele, com botões <b>Emprestar</b> e <b>Recolher</b>.</li>
+<li>Histórico de pedidos.</li>
+</ul>
+</div><div style="flex:0 0 70mm"><img class="tela" style="width:100%" src="d_cliente.jpg"><div class="leg">Ficha do cliente</div></div></div>
+<h3>🚰 Chopeiras e cilindros de CO2</h3>
+<p>Em <b>Chopeiras</b>, cada equipamento mostra onde está (Depósito ou o cliente) e desde quando. Pra mudar, escolha o destino e toque em <b>Mover</b>. Pra <b>aluguel de festa</b>, abra "aluguel p/ festa" e coloque a data de devolução e a caução: o Início avisa quando for hora de recolher.</p>
+<img class="tela media" src="d_equip.jpg"><div class="leg">Chopeiras e equipamentos: o que está no depósito e o que está em cada cliente</div>
+</div>
+
+<div class="sec"><h2>8. A receber e estoque</h2>
+<h3>💰 A receber</h3>
+<p>Todo pedido com saldo em aberto, com vencimento e dias de atraso. Em cada um:</p>
+<ul>
+<li><b>Cobrar + Pix</b>: abre o WhatsApp do cliente com a mensagem de cobrança e o Pix copia e cola no valor certo.</li>
+<li><b>Recebi</b>: digite o valor e a forma. Pagamento parcial fica com o resto em aberto.</li>
+</ul>
+<img class="tela media" src="d_receber.jpg"><div class="leg">A receber: total em aberto, vencido e a cobrança de cada pedido</div>
+<h3>🛢️ Estoque</h3>
+<p>Por produto: <b>cheios</b>, <b>reservado</b> (em pedidos ainda não entregues), <b>livre</b> e o mínimo (em vermelho quando abaixo). Embaixo, as últimas movimentações: entrada de envase, saída por pedido e contagem.</p>
+<img class="tela media" src="d_estoque.jpg"><div class="leg">Estoque de barris com reserva e movimentações</div>
+</div>
+
+<div class="sec"><h2>9. Relatórios, vendedores e ajustes</h2>
+<div class="duas"><div>
+<h3>📊 Relatórios</h3>
+<p>Escolha o período e toque em <b>Ver</b>:</p>
+<ul>
+<li>vendido, litros e descontos;</li>
+<li><b>por vendedor</b>: pedidos, vendido e a <b>comissão</b> calculada;</li>
+<li>consumidor final × empresa;</li>
+<li>visitas dos vendedores e quantas viraram pedido;</li>
+<li><b>por produto</b>: quantidade, litros e total;</li>
+<li>recebido no período por forma de pagamento.</li>
+</ul>
+</div><div style="flex:0 0 72mm"><img class="tela" style="width:100%" src="d_relatorios.jpg"><div class="leg">Relatórios do mês</div></div></div>
+<table>
+<tr><td>Perfis</td><td><b>Administrador:</b> tudo. <b>Vendedor:</b> só os clientes e os pedidos dele, desconto até 15%. <b>Entregador:</b> pedidos, rota e entregas de todos, sem produtos, vendedores e ajustes.</td></tr>
+<tr><td>Vendedores</td><td>Nome, login, senha, perfil, comissão %, meta do mês e telefone. Pra tirar alguém, mude a situação pra <b>Inativo</b>: o histórico fica.</td></tr>
+<tr><td>Ajustes</td><td>Dados da empresa (nome, telefone, cidade, CNPJ, e-mail) e o Pix. A seção <b>Assinatura</b> mostra o plano.</td></tr>
+</table>
+</div>
+
+<div class="sec"><h2>10. Dúvidas mais comuns</h2>
+<div class="faq"><b>O vendedor vê o que os outros vendem?</b>Não. Cada vendedor vê só os clientes e os pedidos dele. O dono vê tudo.</div>
+<div class="faq"><b>O que é "reservado" no estoque?</b>Barril que já está num pedido em aberto. "Livre" é o que dá pra vender sem prometer o mesmo barril duas vezes.</div>
+<div class="faq"><b>O vendedor tentou dar mais desconto e o preço voltou.</b>O vendedor pode ir até 15% abaixo da tabela do cliente. Mais que isso, o dono faz o pedido ou edita.</div>
+<div class="faq"><b>Como sei quantos barris meus estão na rua?</b>Na ficha de cada cliente, em "Barris nossos com ele", e no rodapé do Estoque ("Barris nossos nos clientes").</div>
+<div class="faq"><b>A chopeira foi pra uma festa. Como não esqueço de buscar?</b>Em Chopeiras ou na ficha do cliente, empreste com a data de devolução e a caução. O Início avisa um dia antes e marca "atrasada" depois.</div>
+<div class="faq"><b>O cliente pagou só uma parte.</b>Na entrega ou no A receber, lance o valor que entrou. O resto continua em aberto, com a cobrança pronta no WhatsApp.</div>
+<div class="faq"><b>Funciona em vários celulares ao mesmo tempo?</b>Sim. Cada pessoa com o próprio login, no celular ou no computador.</div>
+<div class="faq"><b>Emite nota fiscal?</b>Não. O ChopePro cuida das vendas, do estoque, dos barris e da cobrança; a nota segue com o seu contador ou sistema fiscal.</div>
+<div class="faq"><b>Onde acho ajuda dentro do sistema?</b>No menu, <b>❓ Ajuda</b>, com as perguntas comuns, e <b>💬 Suporte no WhatsApp</b>.</div>
+<div class="faq"><b>Quanto custa?</b>Depois dos 3 dias grátis: R$ 199/mês, sem fidelidade. Pra continuar, toque em Assinar quando o aviso aparecer (ou em Ajustes → <b>Ver assinatura / pagar</b>). Se preferir, a gente ajuda a cadastrar seus produtos e clientes pelo WhatsApp.</div>
+<div class="box" style="margin-top:6mm">💬 <b>Suporte:</b> WhatsApp (45) 99107-7788, ou pelo <b>Suporte no WhatsApp</b> no menu do sistema.</div></div>
+</body></html>
