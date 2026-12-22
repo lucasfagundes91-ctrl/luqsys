@@ -112,6 +112,17 @@ const trilhas: Trilha[] = [
         appUrl: "https://pedrapro.luqsys.com.br",
       },
       {
+        slug: "chopepro",
+        nome: "ChopePro",
+        icone: "🍺",
+        tagline: "Distribuidora de chope: pedido do vendedor no celular, barris, chopeiras e cobrança no WhatsApp",
+        preco: "R$ 199",
+        badge: "novo",
+        appUrl: "https://chopepro.luqsys.com.br",
+        semTrial: true,
+        semDemo: true,
+      },
+      {
         slug: "botapro",
         nome: "BotaPro",
         icone: "🥾",

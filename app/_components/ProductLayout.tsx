@@ -75,6 +75,9 @@ export type ProductPageProps = {
      appUrl e oferece "Ver demo" mesmo onde a rota nao existe — o ComandaPro
      mandava o visitante pra um 404 no meio da decisao de compra. */
   semDemo?: boolean;
+  /* Sistema sem cadastro de teste (instalação por empresa, implantada pela
+     gente). Sem isto o layout monta /cadastro?trial=1 a partir do appUrl. */
+  semTrial?: boolean;
   /* Slug do tema de cor (ex.: "farmpro" → .tema-farmpro no globals.css).
      Sem ele a página fica dourada como a marca-mãe. Cada sistema tem a cor
      que ele já usa por dentro do app — decisão de identidade que estava no
@@ -109,12 +112,13 @@ export function ProductLayout({
   appUrl,
   demoUrl,
   semDemo,
+  semTrial,
   tema,
   trialUrl,
   assinarUrl,
 }: ProductPageProps) {
   const demoHref = semDemo ? undefined : (demoUrl ?? (appUrl ? `${appUrl}/demo` : undefined));
-  const trialHref = trialUrl ?? (appUrl ? `${appUrl}/cadastro?trial=1` : undefined);
+  const trialHref = semTrial ? undefined : trialUrl ?? (appUrl ? `${appUrl}/cadastro?trial=1` : undefined);
   return (
     <main className={`tema-produto acc-radial${tema ? ` tema-${tema}` : ""}`}>
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-6">
