@@ -115,12 +115,11 @@ export function ExtrasLuqsys({ sistema, base }: { sistema: Sistema; base: number
         </p>
       </div>
 
-      <h3 className="mt-10 text-lg font-bold text-white">Serviços sob orçamento</h3>
+      <h3 className="mt-10 text-lg font-bold text-white">Sem custo pra começar</h3>
       <ul className="mt-3 grid gap-2 text-sm text-neutral-400 sm:grid-cols-2">
-        <li>• Implantação remota e cadastro inicial: <b className="text-neutral-200">grátis</b></li>
-        <li>• Implantação presencial e treinamento da equipe: <b className="text-neutral-200">a partir de R$ 290</b></li>
-        <li>• Equipamentos (impressora térmica, leitor, gaveta, maquininha): <b className="text-neutral-200">orçamento</b></li>
-        <li>• Ajustes sob medida pro seu negócio: <b className="text-neutral-200">a partir de R$ 1.500</b></li>
+        <li>• Implantação e cadastro inicial pela internet: <b className="text-neutral-200">grátis</b></li>
+        <li>• Treinamento da equipe por vídeo e WhatsApp: <b className="text-neutral-200">grátis</b></li>
+        <li>• Equipamentos (impressora térmica, leitor, gaveta, maquininha): <b className="text-neutral-200">orçamento à parte</b></li>
       </ul>
     </section>
   );
