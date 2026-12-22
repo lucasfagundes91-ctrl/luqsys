@@ -216,7 +216,7 @@ const trilhas: Trilha[] = [
         nome: "ComandaPro",
         icone: "🍽️",
         tagline: "Gestão pra restaurante e bar: comandas, cardápio, cozinha e NFC-e",
-        preco: "R$ 99",
+        preco: "R$ 150",
         badge: "novo",
         appUrl: "https://comandapro.luqsys.com.br",
         // a demo dele mora em outro deploy: o endereco principal e a producao

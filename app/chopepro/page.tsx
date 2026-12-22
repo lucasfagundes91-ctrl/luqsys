@@ -168,7 +168,8 @@ export default function ChopeProPage() {
           publico: "Distribuidora com vendedores externos",
           precoLabel: "R$ 199",
           features: [
-            "Vendedores e usuários ilimitados",
+            "Até 3 vendedores (+ R$ 49 por vendedor extra)",
+            "Usuários do escritório e entrega ilimitados",
             "3 dias grátis, sem cartão",
             "Ajuda pra cadastrar seus produtos e clientes",
             "Todas as funções da página",

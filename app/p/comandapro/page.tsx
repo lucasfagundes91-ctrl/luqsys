@@ -19,7 +19,7 @@ export const metadata: Metadata = {
       cliente real — mandar visitante pra lá é jogar gente dentro do salão
       de alguém em pleno serviço.
 
-   2) Preço e funcionalidades vêm da página curta: R$ 99/mês sem nota e R$ 179 com NFC-e (desde 29/09/2026),
+   2) Preço e funcionalidades vêm da página curta: R$ 150/mês sem nota e R$ 250 com NFC-e (desde 22/12/2026),
       teste de 3 dias sem cartão. Nada aqui pode inventar recurso que o
       sistema não tem.
 
@@ -213,7 +213,7 @@ export default function ComandaProLanding() {
       planos={[
         {
           nome: "ComandaPro",
-          preco: "R$ 99",
+          preco: "R$ 150",
           publico: "Restaurante, bar ou lanchonete sem nota fiscal",
           itens: [
             "Comandas, cardápio e tela de cozinha",
@@ -221,6 +221,8 @@ export default function ComandaProLanding() {
             "Relatórios e histórico de vendas",
             "Usuários ilimitados",
             "Delivery e iFood",
+            "Bar e noite: cartão de entrada, Pix pelo QR do cartão, consumação e relatório da noite",
+            "Ficha técnica: custo de cada drink, margem e modo de preparo",
             "Suporte por WhatsApp",
           ],
           ctaLabel: "Começar teste grátis",
@@ -228,7 +230,7 @@ export default function ComandaProLanding() {
         },
         {
           nome: "ComandaPro Fiscal",
-          preco: "R$ 179",
+          preco: "R$ 250",
           publico: "Quem precisa emitir cupom fiscal",
           destaque: true,
           itens: [
@@ -276,7 +278,7 @@ export default function ComandaProLanding() {
       fechamento={{
         titulo: "Seu restaurante no controle",
         texto:
-          "Testa 3 dias, sem cartão de crédito. Se gostar, são R$ 99 por mês (R$ 179 com cupom fiscal), sem fidelidade — e se não servir pra sua casa, a gente fala isso na sua cara.",
+          "Testa 3 dias, sem cartão de crédito. Se gostar, são R$ 150 por mês (R$ 250 com cupom fiscal), sem fidelidade — e se não servir pra sua casa, a gente fala isso na sua cara.",
       }}
     />
   );

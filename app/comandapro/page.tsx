@@ -127,13 +127,15 @@ export default function ComandaProPage() {
         {
           nome: "ComandaPro",
           publico: "Restaurante, bar ou lanchonete sem nota fiscal",
-          precoLabel: "R$ 99",
+          precoLabel: "R$ 150",
           features: [
             "Comandas, cardápio e tela de cozinha",
             "Caixa e formas de pagamento",
             "Relatórios e histórico de vendas",
             "Usuários ilimitados",
             "Delivery e iFood",
+            "Bar e noite: cartão de entrada, Pix pelo QR do cartão, consumação e relatório da noite",
+            "Ficha técnica: custo de cada drink, margem e modo de preparo",
             "Suporte por WhatsApp",
           ],
           ctaLabel: "Começar teste grátis",
@@ -142,7 +144,7 @@ export default function ComandaProPage() {
         {
           nome: "ComandaPro Fiscal",
           publico: "Quem precisa emitir cupom fiscal",
-          precoLabel: "R$ 179",
+          precoLabel: "R$ 250",
           features: [
             "Tudo do ComandaPro",
             "NFC-e (cupom fiscal) emitida na hora",
@@ -155,7 +157,7 @@ export default function ComandaProPage() {
         },
       ]}
       ctaFinalTitulo="Seu restaurante no controle"
-      ctaFinalTexto="Teste 3 dias grátis, sem cartão de crédito. Se gostar, são R$ 99/mês — ou R$ 179 com cupom fiscal — sem fidelidade."
+      ctaFinalTexto="Teste 3 dias grátis, sem cartão de crédito. Se gostar, são R$ 150/mês — ou R$ 250 com cupom fiscal — sem fidelidade."
       appUrl="https://comandapro.luqsys.com.br"
       demoUrl="https://demo.comandapro.luqsys.com.br/"
       assinarUrl="https://comandapro.luqsys.com.br/cadastro"

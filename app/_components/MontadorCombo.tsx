@@ -23,7 +23,7 @@ const SISTEMAS: Sistema[] = [
   { slug: "frotapro", nome: "FrotaPro", icone: "🚚", tagline: "Frota PME", preco: 99 },
   { slug: "adspro", nome: "AdsPro", icone: "📣", tagline: "Anúncios no Meta com IA", preco: 199 },
   { slug: "agendapro", nome: "AgendaPro", icone: "📅", tagline: "Agendamento online", preco: 99 },
-  { slug: "comandapro", nome: "ComandaPro", icone: "🍽️", tagline: "Restaurante e bar", preco: 99 },
+  { slug: "comandapro", nome: "ComandaPro", icone: "🍽️", tagline: "Restaurante e bar", preco: 150 },
   { slug: "rotinapro", nome: "RotinaPro", icone: "📋", tagline: "Checklists multi-unidade", preco: 99 },
   { slug: "horapro", nome: "HoraPro", icone: "⏱️", tagline: "Ponto eletrônico REP-P", preco: 99 },
   { slug: "contabilidadepro", nome: "ContabilidadePro", icone: "📊", tagline: "Software + contador", preco: 199, emBreve: true },
