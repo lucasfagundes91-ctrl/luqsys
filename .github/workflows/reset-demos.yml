@@ -28,6 +28,7 @@ jobs:
             viagempro.luqsys.com.br \
             milhaspro.luqsys.com.br \
             solarpro.luqsys.com.br \
+            chopepro.luqsys.com.br \
             pontopro.luqsys.com.br ; do
             # pontopro.luqsys.com.br = HoraPro (rebrand INPI 2026-06-09).
             # Quando subdomínio migrar pra horapro.luqsys.com.br, trocar aqui também.

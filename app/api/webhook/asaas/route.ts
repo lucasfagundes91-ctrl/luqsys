@@ -60,6 +60,8 @@ const SISTEMA_MAP: Array<[string, string]> = [
   ["carrega pro", "carregapro"],
   ["pedrapro", "pedrapro"],
   ["pedra pro", "pedrapro"],
+  ["chopepro", "chopepro"],
+  ["chope pro", "chopepro"],
   // BAP Flow (nasceu "BarbeariaPro"; o slug interno e o subdomínio da API seguem barbeariapro)
   ["bap flow", "barbeariapro"],
   ["bapflow", "barbeariapro"],
@@ -192,6 +194,9 @@ export async function POST(req: NextRequest) {
   }
   if (process.env.ASAAS_TOKEN_PEDRAPRO) {
     tokens.pedrapro = process.env.ASAAS_TOKEN_PEDRAPRO;
+  }
+  if (process.env.ASAAS_TOKEN_CHOPEPRO) {
+    tokens.chopepro = process.env.ASAAS_TOKEN_CHOPEPRO;
   }
 
   const systemToken = tokens[slug];

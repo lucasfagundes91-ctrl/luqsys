@@ -119,8 +119,6 @@ const trilhas: Trilha[] = [
         preco: "R$ 199",
         badge: "novo",
         appUrl: "https://chopepro.luqsys.com.br",
-        semTrial: true,
-        semDemo: true,
       },
       {
         slug: "botapro",

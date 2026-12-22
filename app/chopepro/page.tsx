@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   },
 };
 
-const WHATS = "https://wa.me/5545991077788?text=Quero%20o%20ChopePro";
+const ASSINAR = "https://www.asaas.com/c/0c5l0ye2quev7f07";
 
 export default function ChopeProPage() {
   return (
@@ -32,9 +32,9 @@ export default function ChopeProPage() {
           estão em cada cliente.
         </>
       }
-      ctaPrimaria={{ label: "Falar com a gente", href: WHATS }}
-      ctaSecundaria={{ label: "Ver planos", href: "#planos" }}
-      rodapeHero="✦ A gente implanta: cadastra seus produtos, preços e clientes"
+      ctaPrimaria={{ label: "Testar 3 dias grátis", href: "https://chopepro.luqsys.com.br/cadastro?trial=1" }}
+      ctaSecundaria={{ label: "Ver a demonstração", href: "https://chopepro.luqsys.com.br/demo" }}
+      rodapeHero="✦ 3 dias grátis, sem cartão · demonstração com um clique, até na visão do vendedor"
       passos={[
         {
           n: "1",
@@ -110,6 +110,12 @@ export default function ChopeProPage() {
           ],
         },
       ]}
+      prints={[
+        { arquivo: "/prints/chopepro-0.jpg", legenda: "Início do dono: vendas do mês, metas, chopeiras a recolher e recompra" },
+        { arquivo: "/prints/chopepro-1.jpg", legenda: "Pedido com Pix copia e cola e QR com o valor certo" },
+        { arquivo: "/prints/chopepro-2.jpg", legenda: "A receber com cobrança no WhatsApp" },
+        { arquivo: "/prints/chopepro-3.jpg", legenda: "Relatório: comissão por vendedor, litros e consumidor × empresa" },
+      ]}
       praQuem={[
         { icone: "🍺", titulo: "Distribuidora de chope", texto: "Vende barril pra bar, restaurante e festa, com vendedor na rua." },
         { icone: "🏭", titulo: "Cervejaria artesanal", texto: "Que entrega o próprio chope e empresta chopeira e cilindro." },
@@ -138,7 +144,7 @@ export default function ChopeProPage() {
         },
         {
           p: "Tem teste grátis?",
-          r: "O ChopePro roda numa instalação só da sua empresa. Chama no WhatsApp que a gente mostra funcionando e implanta com os seus produtos e clientes.",
+          r: "Tem: 3 dias grátis, sem cartão. Crie a conta, cadastre seus chopes e vendedores e tire pedidos de verdade. Se quiser só olhar antes, a demonstração abre com um clique, na visão do dono ou do vendedor. E se preferir, a gente ajuda a cadastrar seus produtos e clientes pelo WhatsApp.",
         },
       ]}
       features={[
@@ -163,21 +169,20 @@ export default function ChopeProPage() {
           precoLabel: "R$ 199",
           features: [
             "Vendedores e usuários ilimitados",
-            "Instalação só da sua empresa",
-            "Implantação com seus produtos e clientes",
+            "3 dias grátis, sem cartão",
+            "Ajuda pra cadastrar seus produtos e clientes",
             "Todas as funções da página",
             "Suporte por WhatsApp",
           ],
-          ctaLabel: "Falar com a gente",
-          ctaHref: WHATS,
+          ctaLabel: "Assinar",
+          ctaHref: ASSINAR,
           destaque: true,
         },
       ]}
       ctaFinalTitulo="Quantos barris seus estão na rua agora?"
       ctaFinalTexto="Se a resposta está num caderno ou na cabeça do vendedor, o ChopePro resolve."
       appUrl="https://chopepro.luqsys.com.br"
-      semDemo
-      semTrial
+      assinarUrl={ASSINAR}
     />
   );
 }

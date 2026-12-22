@@ -238,5 +238,23 @@
    "arquivo": "/prints/comparabot-1.jpg",
    "legenda": "Exemplo de conversa — a melhor combinação e o veredito"
   }
+ ],
+ "chopepro": [
+  {
+   "arquivo": "/prints/chopepro-0.jpg",
+   "legenda": "Início do dono: vendas do mês, metas, chopeiras a recolher e recompra"
+  },
+  {
+   "arquivo": "/prints/chopepro-1.jpg",
+   "legenda": "Pedido com Pix copia e cola e QR com o valor certo"
+  },
+  {
+   "arquivo": "/prints/chopepro-2.jpg",
+   "legenda": "A receber com cobrança no WhatsApp"
+  },
+  {
+   "arquivo": "/prints/chopepro-3.jpg",
+   "legenda": "Relatório: comissão por vendedor, litros e consumidor × empresa"
+  }
  ]
 }
