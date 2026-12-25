@@ -102,6 +102,7 @@ export default function PrivacidadePage() {
             <ul className="mt-3 list-disc space-y-1 pl-6">
               <li>Railway (hospedagem)</li>
               <li>Vercel (landing)</li>
+              <li>Google Analytics (estatística de visitas do site)</li>
               <li>Cloudflare (DNS / email routing)</li>
               <li>Asaas (cobrança)</li>
               <li>Resend (email transacional)</li>

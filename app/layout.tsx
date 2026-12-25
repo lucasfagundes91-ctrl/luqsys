@@ -3,6 +3,10 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import { WhatsAppFloat } from "./_components/WhatsAppFloat";
 
+// Google Analytics (propriedade "Luqsys"). Clique no WhatsApp conta como lead.
+const GA_ID = "G-263EBY0N1F";
+const GA_SCRIPT = `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","${GA_ID}");document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="wa.me"]');if(a)gtag("event","generate_lead",{method:"whatsapp",page_path:location.pathname});},true);`;
+
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
@@ -10,7 +14,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://luqsys.com.br"),
+  metadataBase: new URL("https://www.luqsys.com.br"),
+  // "./" = cada página aponta pra ela mesma com www (o site também abre sem www)
+  alternates: { canonical: "./" },
   title: {
     default: "Luqsys — Sistemas de Gestão Empresarial",
     template: "%s · Luqsys",
@@ -30,7 +36,7 @@ export const metadata: Metadata = {
     title: "Luqsys — Sistemas de Gestão Empresarial",
     description:
       "Soluções práticas de gestão para pequenas e médias empresas.",
-    url: "https://luqsys.com.br",
+    url: "https://www.luqsys.com.br",
     siteName: "Luqsys",
     locale: "pt_BR",
     type: "website",
@@ -59,6 +65,13 @@ export default function RootLayout({
 }) {
   return (
     <html lang="pt-BR" className={inter.variable}>
+      <head>
+        <script
+          async
+          src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
+        />
+        <script dangerouslySetInnerHTML={{ __html: GA_SCRIPT }} />
+      </head>
       <body className="min-h-screen bg-bg font-sans antialiased">
         {children}
         <WhatsAppFloat />
